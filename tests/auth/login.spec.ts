@@ -65,7 +65,7 @@ test.describe('Login', () => {
   test('login with wrong password stays on login page', async ({ page }) => {
     await loginPage.selectTenant('South Sudan');
     await loginPage.login(process.env.PORTAL_USER_ID!, 'WrongPassword999');
-    await page.waitForTimeout(2000);
+    await page.waitForLoadState('networkidle');
     await expect(page).toHaveURL(/\/login/);
   });
 });
