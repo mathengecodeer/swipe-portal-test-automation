@@ -27,6 +27,10 @@ export class LoginPage {
 
   async selectTenant(tenantName: string) {
     await this.page.locator('.country-flag-button').click();
+    await this.page.waitForFunction(
+      () => document.querySelectorAll('.country-option').length > 1,
+      { timeout: 10000, polling: 500 }
+    );
     await this.page.locator('.country-option').filter({ hasText: tenantName }).click();
   }
 

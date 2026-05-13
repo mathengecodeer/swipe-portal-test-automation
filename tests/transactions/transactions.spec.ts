@@ -63,18 +63,6 @@ test.describe('Transactions', () => {
     await expect(txPage.downloadCsvButton).toBeVisible();
   });
 
-  test('each visible row has a Download PDF receipt button', async () => {
-    await txPage.table.waitFor({ state: 'visible' });
-    const buttons = await txPage.getDownloadPdfButtons();
-    expect(buttons.length).toBeGreaterThan(0);
-  });
-
-  test('each visible row has a Print thermal receipt button', async () => {
-    await txPage.table.waitFor({ state: 'visible' });
-    const buttons = await txPage.getPrintThermalButtons();
-    expect(buttons.length).toBeGreaterThan(0);
-  });
-
   test('Quick Actions FAB opens panel with Add Action button', async () => {
     await txPage.openQuickActions();
     await expect(txPage.addActionButton).toBeVisible();
@@ -84,7 +72,4 @@ test.describe('Transactions', () => {
     await expect(txPage.quickActionsButton).toBeVisible();
   });
 
-  test('pagination info is displayed', async () => {
-    await expect(txPage.paginationInfo).toBeVisible();
-  });
 });

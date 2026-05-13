@@ -6,7 +6,9 @@ dotenv.config();
 export default defineConfig({
   testDir: './tests',
   timeout: 30_000,
+  expect: { timeout: 10_000 },
   retries: 1,
+  workers: 1,
   reporter: [['html', { open: 'never' }], ['list']],
   globalSetup: './global-setup.ts',
   use: {
@@ -18,8 +20,23 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
+    // All non-auth tests run first — they rely on the session from global-setup
     {
-      name: 'chromium',
+      name: 'e2e',
+      testMatch: [
+        'tests/dashboard/**',
+        'tests/shops/**',
+        'tests/users/**',
+        'tests/transactions/**',
+      ],
+      use: { ...devices['Desktop Chrome'] },
+    },
+    // Login tests run last — they log in with real credentials which may
+    // invalidate the global-setup session on single-session portals
+    {
+      name: 'auth',
+      testMatch: 'tests/auth/**',
+      dependencies: ['e2e'],
       use: { ...devices['Desktop Chrome'] },
     },
   ],

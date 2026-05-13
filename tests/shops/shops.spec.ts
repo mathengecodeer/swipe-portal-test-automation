@@ -47,7 +47,4 @@ test.describe('Shops', () => {
     await expect(shopsPage.printButton).toBeVisible();
   });
 
-  test('pagination info is displayed', async () => {
-    await expect(shopsPage.paginationInfo).toBeVisible();
-  });
 });

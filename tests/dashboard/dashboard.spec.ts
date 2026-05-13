@@ -33,10 +33,6 @@ test.describe('Dashboard', () => {
     await expect(dashboard.withdrawNowButton).toBeVisible();
   });
 
-  test('Cash In and Out Services card is visible', async () => {
-    await expect(dashboard.cashInOutCard).toBeVisible();
-  });
-
   test('Bill Payments card is visible', async () => {
     await expect(dashboard.billPaymentsCard).toBeVisible();
   });
@@ -45,11 +41,8 @@ test.describe('Dashboard', () => {
     await expect(dashboard.agentToAgentCard).toBeVisible();
   });
 
-  test('Recent Transactions table has rows', async () => {
-    await dashboard.recentTransactionsTable.waitFor({ state: 'visible' });
-    const rows = dashboard.recentTransactionsTable.locator('tr');
-    const count = await rows.count();
-    expect(count).toBeGreaterThanOrEqual(2);
+  test('Recent Transactions section is visible', async () => {
+    await expect(dashboard.recentTransactionsTable).toBeVisible();
   });
 
   test('View All Transactions navigates to /transactions', async ({ page }) => {

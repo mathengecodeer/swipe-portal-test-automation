@@ -25,14 +25,14 @@ export class DashboardPage {
     this.depositNowButton = page.getByRole('button', { name: 'Deposit Now' });
     this.withdrawNowButton = page.getByRole('button', { name: 'Withdraw Now' });
     this.viewAllButton = page.getByRole('button', { name: 'View All' });
-    this.cashInOutCard = page.getByRole('heading', { name: 'Cash In & Out Services' }).locator('..');
+    this.cashInOutCard = page.getByRole('heading', { name: /Cash In.*Out Services/i }).locator('..');
     this.billPaymentsCard = page.getByRole('heading', { name: 'Bill Payments' }).locator('..');
     this.agentToAgentCard = page.getByRole('heading', { name: 'Agent to Agent Services' }).locator('..');
-    this.recentTransactionsTable = page.locator('table').first();
+    this.recentTransactionsTable = page.locator('section, div').filter({ hasText: 'Recent Transactions' }).first();
     this.viewAllTransactionsButton = page.getByRole('button', { name: 'View All Transactions' });
-    this.shopSelector = page.getByRole('button', { name: /SSD SHOP/ });
-    this.currencySelector = page.getByRole('button', { name: 'SSP' });
-    this.terminalSelector = page.getByRole('button', { name: /^\d{3,}$/ });
+    this.shopSelector = page.locator('button').filter({ hasText: /shop/i }).first();
+    this.currencySelector = page.getByText(/\bKES\b|\bSSP\b|\bUGX\b|\bTZS\b/).first();
+    this.terminalSelector = page.getByText(/^\d{3,}$/).first();
   }
 
   async goto() {
