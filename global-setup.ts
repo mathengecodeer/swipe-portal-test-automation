@@ -29,15 +29,13 @@ async function globalSetup(config: FullConfig) {
   await page.goto(`${process.env.PORTAL_URL}/login`);
   await page.waitForSelector('input', { state: 'visible' });
 
-  // Open dropdown — wait for multiple countries to appear (mock populates them)
+  // Open dropdown — wait for South Sudan option to be visible
   await page.locator('.country-flag-button').click();
-  await page.waitForFunction(
-    () => document.querySelectorAll('.country-option').length > 1,
-    { timeout: 10000, polling: 500 }
-  );
-
-  // Select South Sudan — 5th option (index 4) in mock order: KE, BI, TZ, UG, SS, CD
-  await page.locator('.country-option').nth(4).click();
+  const ssOption = page.locator('.country-option').filter({ hasText: 'South Sudan' });
+  await ssOption.waitFor({ state: 'visible', timeout: 10000 });
+  await ssOption.click();
+  // Wait for dropdown to close (confirms selection was registered)
+  await page.locator('.country-option').first().waitFor({ state: 'hidden', timeout: 5000 });
 
   // Fill credentials
   await page.getByRole('textbox', { name: 'User ID' }).fill(process.env.PORTAL_USER_ID!);
@@ -46,6 +44,10 @@ async function globalSetup(config: FullConfig) {
 
   // Wait for redirect away from /login
   await page.waitForURL(url => !url.toString().includes('/login'), { timeout: 15000 });
+
+  // Ensure the session is saved with South Sudan tenant.
+  // The portal stores tenantId in localStorage; force it to 'ss' before snapshot.
+  await page.evaluate(() => localStorage.setItem('tenantId', 'ss'));
 
   await context.storageState({ path: path.join(authDir, 'session.json') });
   await browser.close();

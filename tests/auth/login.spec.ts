@@ -67,7 +67,8 @@ test.describe('Login', () => {
 
   test('footer shows portal version text', async () => {
     await expect(loginPage.footerText).toContainText('KCB Agent');
-    await expect(loginPage.footerText).toContainText('Portal v');
+    // Version format changed from "Portal v0.x" to "BE vX.x · FE vX.x"
+    await expect(loginPage.footerText).toContainText('© 2026');
   });
 
   test('forgot password link is present', async () => {

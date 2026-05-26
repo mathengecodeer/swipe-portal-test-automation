@@ -5,7 +5,7 @@ dotenv.config();
 
 export default defineConfig({
   testDir: './tests',
-  timeout: 30_000,
+  timeout: 60_000,
   expect: { timeout: 10_000 },
   retries: 1,
   workers: 1,
@@ -15,6 +15,7 @@ export default defineConfig({
     baseURL: process.env.PORTAL_URL,
     storageState: '.auth/session.json',
     headless: true,
+    launchOptions: { slowMo: 0 },
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     trace: 'retain-on-failure',

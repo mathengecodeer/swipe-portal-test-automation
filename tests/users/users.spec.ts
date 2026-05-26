@@ -66,4 +66,26 @@ test.describe('Users', () => {
     await expect(usersPage.mobileCheckbox).not.toBeChecked();
   });
 
+  // --- Step 1 completion + Step 2 navigation ---
+
+  test('User Shop dropdown is visible in modal', async () => {
+    await usersPage.openAddUserModal();
+    await expect(usersPage.userShopCombobox).toBeVisible();
+  });
+
+  test('Next button enables when all Step 1 fields including User Shop are filled', async () => {
+    await usersPage.fillStep1Complete();
+    await expect(usersPage.nextButton).toBeEnabled();
+  });
+
+  test('completing Step 1 and clicking Next shows Step 2', async () => {
+    await usersPage.navigateToStep2();
+    await expect(usersPage.step2Heading).toBeVisible();
+  });
+
+  test('Step 2 shows a Back button to return to Step 1', async () => {
+    await usersPage.navigateToStep2();
+    await expect(usersPage.backButton).toBeVisible();
+  });
+
 });

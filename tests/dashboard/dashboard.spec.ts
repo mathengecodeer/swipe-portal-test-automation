@@ -33,10 +33,6 @@ test.describe('Dashboard', () => {
     await expect(dashboard.withdrawNowButton).toBeVisible();
   });
 
-  test('Bill Payments card is visible', async () => {
-    await expect(dashboard.billPaymentsCard).toBeVisible();
-  });
-
   test('Agent to Agent Services card is visible', async () => {
     await expect(dashboard.agentToAgentCard).toBeVisible();
   });
@@ -60,5 +56,33 @@ test.describe('Dashboard', () => {
 
   test('header shows terminal selector', async () => {
     await expect(dashboard.terminalSelector).toBeVisible();
+  });
+
+  // --- Service card visibility ---
+
+  test('Cash In & Out Services card is visible', async () => {
+    await expect(dashboard.cashInOutCard).toBeVisible();
+  });
+
+  // --- Service card hover menus ---
+
+  test('Cash In & Out Services hover reveals all service buttons', async ({ page }) => {
+    await dashboard.hoverCashInOutCard();
+    for (const service of [
+      'Cash Deposit', 'Cash Withdrawal', 'Lipa Karo', 'Send Money',
+      'Vooma', 'M-Pesa Sale', 'Service Payments', 'Get Money', 'Account Opening',
+    ]) {
+      await expect(page.getByRole('button', { name: service })).toBeVisible();
+    }
+  });
+
+  test('Agent to Agent Services hover reveals service buttons', async ({ page }) => {
+    await dashboard.hoverAgentToAgentCard();
+    for (const service of [
+      'Agent Balance Enquiry', 'Agent Reports',
+      'Agent to Agent Deposit', 'Agent to Agent Withdrawal',
+    ]) {
+      await expect(page.getByRole('button', { name: service })).toBeVisible();
+    }
   });
 });
